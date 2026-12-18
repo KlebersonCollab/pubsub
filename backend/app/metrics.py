@@ -17,6 +17,11 @@ class MetricsCollector:
         self._bucket_counts: list[int] = [0 for _ in LATENCY_BUCKETS]
         self._push_count = 0
         self._push_sum = 0.0
+        self._published_total = 0
+
+    def inc_published(self, count: int = 1) -> None:
+        with self._lock:
+            self._published_total += count
 
     def observe_push_duration(self, seconds: float) -> None:
         with self._lock:
@@ -63,6 +68,9 @@ class MetricsCollector:
                 ).fetchone()
                 dlq_messages_total += cnt_row["cnt"]
 
+        with self._lock:
+            published_total = self._published_total
+
         lines: list[str] = [
             "# HELP pubsub_topics_total Total number of topics.",
             "# TYPE pubsub_topics_total gauge",
@@ -70,9 +78,12 @@ class MetricsCollector:
             "# HELP pubsub_subscriptions_total Total number of subscriptions.",
             "# TYPE pubsub_subscriptions_total gauge",
             f"pubsub_subscriptions_total {subs_total}",
-            "# HELP pubsub_messages_published_total Total messages currently stored in topics.",
+            "# HELP pubsub_messages_stored_total Total messages currently stored in topics.",
+            "# TYPE pubsub_messages_stored_total gauge",
+            f"pubsub_messages_stored_total {msgs_total}",
+            "# HELP pubsub_messages_published_total Total messages published since broker start.",
             "# TYPE pubsub_messages_published_total counter",
-            f"pubsub_messages_published_total {msgs_total}",
+            f"pubsub_messages_published_total {published_total}",
             "# HELP pubsub_dlq_messages_total Total messages currently in Dead-Letter Topics.",
             "# TYPE pubsub_dlq_messages_total gauge",
             f"pubsub_dlq_messages_total {dlq_messages_total}",

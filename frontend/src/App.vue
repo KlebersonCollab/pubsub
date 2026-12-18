@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import { getStoredApiKey, pubsubApi, setStoredApiKey } from "./api/pubsub";
 import AuthModal from "./components/AuthModal.vue";
 import DeadLetterPanel from "./components/DeadLetterPanel.vue";
+import ObservabilityPanel from "./components/ObservabilityPanel.vue";
 import SubscriptionInspector from "./components/SubscriptionInspector.vue";
 import TopicPublisher from "./components/TopicPublisher.vue";
 import type { AuditEvent, AuthMe, Delivery, PubSubMessage, Subscription, Topic } from "./types/pubsub";
@@ -12,7 +13,8 @@ const subscriptions = ref<Subscription[]>([]);
 const deliveries = ref<Delivery[]>([]);
 const auditEvents = ref<AuditEvent[]>([]);
 const dlqMessages = ref<PubSubMessage[]>([]);
-const activeTab = ref<"all" | "publish" | "subscriptions" | "dlq">("all");
+const metricsText = ref("");
+const activeTab = ref<"all" | "publish" | "subscriptions" | "dlq" | "observability">("all");
 const sseConnected = ref(false);
 const theme = ref<"light" | "dark">("light");
 const authRequired = ref(false);
@@ -57,16 +59,18 @@ function showToast(text: string, isError = false) {
 
 async function refreshAll() {
   try {
-    const [tList, sList, dRes, aRes] = await Promise.all([
+    const [tList, sList, dRes, aRes, mText] = await Promise.all([
       pubsubApi.listTopics(),
       pubsubApi.listSubscriptions(),
       pubsubApi.listDeliveries(),
       pubsubApi.listAuditEvents(),
+      pubsubApi.getMetricsText(),
     ]);
     topics.value = tList;
     subscriptions.value = sList;
     deliveries.value = dRes.deliveries;
     auditEvents.value = aRes.events;
+    metricsText.value = mText;
 
     const dlqTopicNames = new Set<string>();
     for (const sub of sList) {
@@ -391,7 +395,7 @@ onUnmounted(() => {
     <main v-else class="main-container">
       <section class="hero-strip">
         <div class="hero-copy">
-          <span class="hero-kicker">Atvos Energy · Arquitetura Event-Driven</span>
+          <span class="hero-kicker">Arquitetura Event-Driven</span>
           <h1 class="hero-title">Mensageria Assíncrona Pub/Sub</h1>
           <p class="hero-sub">
             Fan-out independente, entrega Pull &amp; Push, ACK/NACK com Ack Deadline,
@@ -459,6 +463,14 @@ onUnmounted(() => {
         >
           DLQ &amp; Auditoria ({{ dlqMessages.length }})
         </button>
+        <button
+          type="button"
+          class="tab-pill"
+          :class="{ 'tab-active': activeTab === 'observability' }"
+          @click="activeTab = 'observability'"
+        >
+          Observabilidade
+        </button>
       </nav>
 
       <TopicPublisher
@@ -484,6 +496,12 @@ onUnmounted(() => {
         :audit-events="auditEvents"
         :dlq-messages="dlqMessages"
         @refresh="refreshAll"
+        @notify="showToast"
+      />
+
+      <ObservabilityPanel
+        v-show="activeTab === 'all' || activeTab === 'observability'"
+        :metrics-text="metricsText"
         @notify="showToast"
       />
     </main>

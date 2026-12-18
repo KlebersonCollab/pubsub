@@ -17,7 +17,7 @@ from starlette.responses import Response
 if TYPE_CHECKING:
     from app.database import Database
 
-PUBLIC_PATHS = {"/api/health", "/api/auth/status", "/api/auth/token", "/api/auth/login"}
+PUBLIC_PATHS = {"/api/health", "/api/auth/status", "/api/auth/token", "/api/auth/login", "/api/metrics"}
 _EPHEMERAL_SIGNING_KEY = secrets.token_bytes(32)
 
 

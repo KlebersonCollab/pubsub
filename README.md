@@ -1,6 +1,6 @@
 # Pub/Sub Messaging System (FastAPI + uv + Vue 3 + TypeScript)
 
-Sistema completo de mensageria assíncrona **Publish-Subscribe (Pub/Sub)** inspirado no Google Cloud Pub/Sub, com broker em **Python + uv + FastAPI** e painel interativo em **Vue 3 + TypeScript** (tema claro e escuro **Atvos Energy**).
+Sistema completo de mensageria assíncrona **Publish-Subscribe (Pub/Sub)** inspirado no Google Cloud Pub/Sub, com broker em **Python + uv + FastAPI** e painel interativo em **Vue 3 + TypeScript** (tema claro e escuro).
 
 ## Conceitos e Recursos Implementados
 

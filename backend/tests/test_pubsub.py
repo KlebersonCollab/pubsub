@@ -864,6 +864,7 @@ async def test_prometheus_metrics_and_dlq_export(client: httpx.AsyncClient) -> N
 
     metrics_resp = await client.get("/metrics")
     assert metrics_resp.status_code == 200
+    assert (await client.get("/api/metrics")).status_code == 200
     assert "text/plain" in metrics_resp.headers["content-type"]
     text = metrics_resp.text
     assert "pubsub_messages_published_total" in text

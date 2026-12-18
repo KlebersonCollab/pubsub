@@ -29,9 +29,15 @@ from app.schemas import (
 class PubSubBroker:
     """Core Pub/Sub broker engine handling topics, fan-out, ordering keys, ACK/NACK, and DLQ."""
 
-    def __init__(self, db: Database, event_hub: EventHub | None = None) -> None:
+    def __init__(
+        self,
+        db: Database,
+        event_hub: EventHub | None = None,
+        metrics: Any = None,
+    ) -> None:
         self.db = db
         self.event_hub = event_hub
+        self.metrics = metrics
 
     def _notify(self, event_type: str, detail: dict[str, Any] | None = None) -> None:
         if self.event_hub is not None:
@@ -378,6 +384,8 @@ class PubSubBroker:
                 (sub["name"], message_id, ordering_key, now, now),
             )
             matched_count += 1
+        if self.metrics is not None:
+            self.metrics.inc_published(1)
         return message_id, now, matched_count
 
     def publish(self, topic_name: str, req: PublishRequest) -> PublishResponse:

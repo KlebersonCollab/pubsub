@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: Atvos Energy
+name: Industrial Orange
 description: A bold, high-contrast, sustainability-forward brand system with bright industrial accents and spacious editorial layouts.
 colors:
   primary: "#ff681a"
@@ -133,10 +133,10 @@ components:
     padding: "16px"
 ---
 
-# Atvos Energy
+# Industrial Orange
 
 ## Overview
-Atvos feels bold, optimistic, and industrial, with a strong sustainability and progress narrative. The visual language balances a clean corporate structure with energetic orange and yellow accents, making it feel assertive rather than playful. Content is presented in large, confident blocks with generous spacing, creating an editorial and high-impact experience for a broad public audience.
+This design system feels bold, optimistic, and industrial, with a strong sustainability and progress narrative. The visual language balances a clean corporate structure with energetic orange and yellow accents, making it feel assertive rather than playful. Content is presented in large, confident blocks with generous spacing, creating an editorial and high-impact experience for a broad public audience.
 
 ## Colors
 - **Primary (#ff681a):** A vivid traffic-cone orange used as the dominant brand field, especially for hero backgrounds and energetic CTA surfaces.
@@ -187,7 +187,7 @@ Navigation items should remain lightweight and legible, with small caret indicat
 - Don't introduce soft pastel palettes that dilute the industrial energy of the brand.
 - Don't crowd navigation or cards with excessive borders, dividers, or dense microcopy.
 
-## Dark Mode (Atvos Energy Dark)
+## Dark Mode (Industrial Orange Dark)
 The system supports an optional dark theme (`:root[data-theme="dark"]`) preserving the industrial orange, amber, and lime accents over a deep slate-navy surface derived from `{colors.neutral}`:
 
 - **Surface (`#0d151c`)**: Primary dark canvas replacing `{colors.surface}`.

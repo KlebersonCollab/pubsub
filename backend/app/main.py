@@ -38,7 +38,8 @@ def create_app(
     db = Database(db_path=db_path)
     _ensure_default_admin(db)
     event_hub = EventHub()
-    broker = PubSubBroker(db=db, event_hub=event_hub)
+    metrics = MetricsCollector()
+    broker = PubSubBroker(db=db, event_hub=event_hub, metrics=metrics)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -66,7 +67,6 @@ def create_app(
         allow_headers=["*"],
     )
 
-    metrics = MetricsCollector()
     dispatcher = PushDispatcher(broker=broker, app=app, metrics=metrics)
     worker = BrokerBackgroundWorker(dispatcher=dispatcher, interval_seconds=0.5)
     app.state.db = db
@@ -77,6 +77,7 @@ def create_app(
     app.state.worker = worker
 
     @app.get("/metrics", include_in_schema=False)
+    @app.get("/api/metrics", include_in_schema=False)
     def prometheus_metrics() -> Response:
         return Response(
             content=metrics.render_prometheus(db),

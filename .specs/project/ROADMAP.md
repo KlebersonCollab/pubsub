@@ -10,7 +10,7 @@
 - [x] Push delivery worker with HTTP POST, anti-SSRF validation, HMAC-SHA256 signing, and built-in idempotent demo subscribers
 - [x] SSE real-time stream (`GET /api/events/stream`)
 - [x] Security & RBAC: default admin bootstrap, API Key (`PUBSUB_API_KEY`), OAuth2 Client Credentials (`client_id`/`client_secret`), Users (`username`/`password`), and per-topic/per-subscription scopes
-- [x] Frontend Vue 3 + TypeScript + Vite SPA following `DESIGN.md` (Atvos Energy Light & Dark), full-screen Login gate, visual RBAC builder, live code snippets, and compact modal inspection
+- [x] Frontend Vue 3 + TypeScript + Vite SPA following `DESIGN.md` (Light & Dark), full-screen Login gate, visual RBAC builder, live code snippets, and compact modal inspection
 
 ### M2: Production Scale & Testing — Planned
 - [ ] Live PostgreSQL integration test suite (CI service container) and `SELECT ... FOR UPDATE SKIP LOCKED` lease contention optimization

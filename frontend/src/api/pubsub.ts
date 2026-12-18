@@ -58,6 +58,13 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const pubsubApi = {
+  getMetricsText: async (): Promise<string> => {
+    const res = await fetch("/api/metrics");
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return await res.text();
+  },
   getAuthStatus: () => request<{ auth_required: boolean }>("/api/auth/status"),
   getAuthMe: () => request<AuthMe>("/api/auth/me"),
   loginUser: (username: string, password: string) =>

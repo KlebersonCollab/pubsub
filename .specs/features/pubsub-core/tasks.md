@@ -26,13 +26,14 @@
 | [x] | TASK-14 | feat | Implement exponential backoff, attribute filtering, SSRF protection, HMAC push signing, and SSE event hub | `backend/app/broker.py`, `backend/app/worker.py`, `backend/app/routers.py` | TASK-13 | `uv run pytest -v` (14 passed) + `ruff check` OK |
 | [x] | TASK-15 | feat | Add SSE live sync in `App.vue`, `filter_attributes` in `SubscriptionInspector.vue`, and search/status filters in `DeadLetterPanel.vue` | `frontend/src/types/pubsub.ts`, `frontend/src/api/pubsub.ts`, `frontend/src/App.vue` | TASK-14 | `npm run build` (0 TS errors) |
 | [x] | TASK-16 | feat | Update `SubscriptionInspector.vue` and `DeadLetterPanel.vue` with filter_attributes, signing_secret, and audit/DLQ filters | `frontend/src/components/SubscriptionInspector.vue`, `frontend/src/components/DeadLetterPanel.vue` | TASK-15 | `npm run build` (vue-tsc + vite build OK) |
-| [x] | TASK-17 | docs | Update `DESIGN.md` with Atvos Energy Dark tokens and create comprehensive `README.md` with examples | `DESIGN.md`, `README.md` | TASK-16 | `verify-sdd-integrity.js` OK |
+| [x] | TASK-17 | docs | Update `DESIGN.md` with Dark Mode tokens and create comprehensive `README.md` with examples | `DESIGN.md`, `README.md` | TASK-16 | `verify-sdd-integrity.js` OK |
 | [x] | TASK-18 | test | Add pytest cases for Prometheus `/metrics` and DLQ JSON/CSV export | `backend/tests/test_pubsub.py` | TASK-17 | `uv run pytest -v` (20 passed in 5.66s) |
 | [x] | TASK-19 | feat | Implement Prometheus `/metrics` collector/endpoint and `/api/topics/{name}/messages/export` | `backend/app/metrics.py`, `backend/app/worker.py`, `backend/app/routers.py` | TASK-18 | `uv run pytest -v` (20 passed) + `ruff check` OK |
 | [x] | TASK-20 | refactor | Extract `ScopeBuilder.vue` and `AuthModal.vue` from `App.vue` and add DLQ export buttons | `frontend/src/components/ScopeBuilder.vue`, `frontend/src/components/AuthModal.vue`, `frontend/src/components/DeadLetterPanel.vue` | TASK-19 | `npm run build` (vue-tsc + vite build OK in 1.19s) |
 | [x] | TASK-21 | feat | Add SSE event hub, auth middleware/RBAC, and lockfile | `backend/app/events.py`, `backend/app/auth.py`, `backend/uv.lock` | TASK-20 | `uv run pytest -v` (20 passed) |
 | [x] | TASK-22 | feat | Add confirmation/detail modals and Vite entrypoints | `frontend/src/components/ConfirmModal.vue`, `frontend/src/components/DetailModal.vue`, `frontend/src/main.ts` | TASK-21 | `npm run build` (OK) |
 | [x] | TASK-23 | feat | Configure Vite dev proxy and build settings | `frontend/vite.config.ts` | TASK-22 | `npm run build` (OK) |
+| [x] | TASK-24 | feat | Add ObservabilityPanel.vue consuming `/api/metrics` and integrate Observability tab in `App.vue` | `frontend/src/api/pubsub.ts`, `frontend/src/components/ObservabilityPanel.vue`, `frontend/src/App.vue` | TASK-23 | `npm run build` (vue-tsc + vite build OK in 1.16s) |
 
 ## Schema Dictionary
 - **Status**: `[ ]` (Pending) | `[x]` (Verified Complete).
