@@ -2,10 +2,33 @@
 
 Sistema completo de mensageria assíncrona **Publish-Subscribe (Pub/Sub)** inspirado no Google Cloud Pub/Sub, com broker em **Python + uv + FastAPI** e painel interativo em **Vue 3 + TypeScript** (tema claro e escuro).
 
+## Visão Visual do Sistema
+
+### Tópicos & Publisher (Tema Claro)
+![Tópicos e Publisher](docs/screenshots/02-publisher-light.png)
+
+### Assinaturas, Pull Worker & Push Idempotente (Tema Escuro)
+![Assinaturas e Workers em Dark Mode](docs/screenshots/03-subscriptions-dark.png)
+
+### Dead-Letter Topic (DLQ) & Auditoria do Broker
+![DLQ e Auditoria](docs/screenshots/04-dlq-audit-dark.png)
+
+### Observabilidade (Métricas Prometheus em Tempo Real)
+![Painel de Observabilidade](docs/screenshots/05-observability-light.png)
+
+<details>
+<summary>Ver Tela de Login Protegida</summary>
+
+![Tela de Login](docs/screenshots/01-login.png)
+
+</details>
+
+---
+
 ## Conceitos e Recursos Implementados
 
-- **Publisher**: Publica eventos (`json`, `text` ou `binary` Base64 + `attributes` + `ordering_key`) em um tópico e recebe imediatamente o `message_id`.
-- **Topic**: Canal nomeado que recebe mensagens e executa **Fan-out** independente para cada assinatura compatível.
+- **Publisher**: Publica eventos (`json`, `text` ou `binary` Base64 + `attributes` + `ordering_key`) em um tópico e recebe imediatamente o `message_id`, com **Visão de Código** em tempo real (`cURL`, `Python`, `TypeScript`).
+- **Topic**: Canal nomeado que recebe mensagens, exibe as assinaturas vinculadas e executa **Fan-out** independente para cada assinatura compatível.
 - **Subscription (Pull & Push)**:
   - **Pull**: Consumo sob demanda (`POST /api/subscriptions/{name}/pull`) com controle de `max_messages` e `ack_deadline_seconds`.
   - **Push**: Entrega automática via `HTTP POST` pelo broker, com **proteção anti-SSRF** (bloqueio de hosts de metadata) e assinatura **HMAC-SHA256** (`X-PubSub-Signature`).
@@ -13,15 +36,17 @@ Sistema completo de mensageria assíncrona **Publish-Subscribe (Pub/Sub)** inspi
   - `ACK` confirma e remove a mensagem da assinatura.
   - `NACK` ou expiração de `ack_deadline_seconds` agenda retry com **backoff exponencial + jitter** (`retry_backoff_seconds`).
 - **At-least-once & Idempotência**: Subscribers de demonstração mantêm ledger por `message_id`, ignorando entregas duplicadas sem repetir efeitos colaterais.
-- **Dead-Letter Topic (DLQ)**: Redirecionamento automático ao atingir `max_delivery_attempts`, com painel para **inspeção em modal**, **Replay** (individual ou em lote) e **Descarte** auditados.
+- **Dead-Letter Topic (DLQ)**: Redirecionamento automático ao atingir `max_delivery_attempts`, com painel para **inspeção em modal**, **Replay** (individual ou em lote), **Descarte** auditado em `audit_events` e **Exportação em JSON / CSV**.
 - **Ordering Key**: Entrega sequencial FIFO por `ordering_key` dentro da assinatura.
 - **Filtro por Atributos**: Assinaturas podem definir `filter_attributes` (ex.: `{"tier": "vip"}`) para receber apenas mensagens compatíveis.
-- **Tempo Real (SSE)**: `GET /api/events/stream` atualiza o frontend instantaneamente via Server-Sent Events.
+- **Tempo Real (SSE) & Observabilidade**:
+  - `GET /api/events/stream` atualiza o frontend instantaneamente via Server-Sent Events.
+  - `GET /metrics` e `GET /api/metrics` expõem métricas no formato **Prometheus** (tópicos, assinaturas, mensagens publicadas/armazenadas, DLQ, entregas por status e histograma de latência Push).
 - **Banco Dual (SQLite / PostgreSQL)**: Suporta SQLite por padrão e PostgreSQL via `DATABASE_URL`.
 - **Autenticação & RBAC**:
   - Usuário administrador inicial (`admin` / `admin123`) criado automaticamente no primeiro boot, protegendo todas as rotas `/api/*`.
   - **Usuários** (`username` + `password` → `POST /api/auth/login`), **Clients M2M** (`client_id` + `client_secret` → `POST /api/auth/token`) e **API Key** (`PUBSUB_API_KEY`).
-  - **Escopos granulares** por tópico e assinatura (`admin`, `topic:publish:<t>`, `topic:read:<t>`, `topic:write:<t>`, `sub:consume:<s>`, `sub:write:<s>`, `dlq:manage:*`).
+  - **Construtor visual de escopos** por tópico e assinatura (`admin`, `topic:publish:<t>`, `topic:read:<t>`, `topic:write:<t>`, `sub:consume:<s>`, `sub:write:<s>`, `dlq:manage:*`).
 
 ---
 
@@ -35,7 +60,7 @@ uv sync
 uv run uvicorn app.main:app --reload
 ```
 
-O servidor sobe em `http://127.0.0.1:8000` (Swagger UI em `http://127.0.0.1:8000/docs`).
+O servidor sobe em `http://127.0.0.1:8000` (Swagger UI em `http://127.0.0.1:8000/docs`, métricas Prometheus em `http://127.0.0.1:8000/metrics`).
 
 #### Usando PostgreSQL (opcional)
 
@@ -188,7 +213,7 @@ async def receive_push(request: Request, x_pubsub_signature: str | None = Header
 ## Testes e Verificação
 
 ```powershell
-# Backend (19 testes pytest + ruff)
+# Backend (20 testes pytest + ruff)
 cd backend
 uv run pytest -v
 uv run ruff check .

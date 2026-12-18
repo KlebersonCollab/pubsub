@@ -34,6 +34,7 @@
 | [x] | TASK-22 | feat | Add confirmation/detail modals and Vite entrypoints | `frontend/src/components/ConfirmModal.vue`, `frontend/src/components/DetailModal.vue`, `frontend/src/main.ts` | TASK-21 | `npm run build` (OK) |
 | [x] | TASK-23 | feat | Configure Vite dev proxy and build settings | `frontend/vite.config.ts` | TASK-22 | `npm run build` (OK) |
 | [x] | TASK-24 | feat | Add ObservabilityPanel.vue consuming `/api/metrics` and integrate Observability tab in `App.vue` | `frontend/src/api/pubsub.ts`, `frontend/src/components/ObservabilityPanel.vue`, `frontend/src/App.vue` | TASK-23 | `npm run build` (vue-tsc + vite build OK in 1.16s) |
+| [x] | TASK-25 | docs | Capture real application screenshots and update `README.md` showcase | `README.md`, `docs/screenshots/01-login.png`, `docs/screenshots/02-publisher-light.png` | TASK-24 | `verify-sdd-integrity.js` OK |
 
 ## Schema Dictionary
 - **Status**: `[ ]` (Pending) | `[x]` (Verified Complete).
